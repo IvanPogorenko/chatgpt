@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>ITMO Shop</title>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/app.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+<header id="header">
+  <h1 class="logo">ITMO Shop</h1>
+  <nav>
+    <ul>
+      <li><a href="#catalog">Каталог</a></li>
+      <li><a href="#cart">Корзина</a></li>
+      <li><a href="#favorites">Избранное</a></li>
+      <li id="auth-link"><a href="#">Войти / Регистрация</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Search & Filters -->
+  <section class="search-filter" aria-label="Поиск и фильтры">
+    <input type="text" id="search" placeholder="Искать товары..." aria-label="Поиск товаров">
+    <select id="sort" aria-label="Сортировка">
+      <option value="">Сортировать</option>
+      <option value="price-asc">Цена: низ→высокая</option>
+      <option value="price-desc">Цена: высокая→низкая</option>
+    </select>
+  </section>
+
+  <!-- Catalog -->
+  <section id="catalog" aria-label="Каталог товаров">
+    <div class="grid" id="product-grid"></div>
+  </section>
+
+  <!-- Favorites -->
+  <section id="favorites" aria-labelledby="fav-title">
+    <h2 id="fav-title">Избранное</h2>
+    <div class="grid" id="favorite-grid"></div>
+  </section>
+
+  <!-- Cart Modal -->
+  <aside id="cart" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <h2 id="cart-title">Корзина</h2>
+    <div id="cart-items"></div>
+    <p id="total-price">Итого: $0.00</p>
+    <button id="checkout-btn">Оформить заказ</button>
+  </aside>
+
+  <!-- Order Form Modal -->
+  <aside id="order-form" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="order-title">
+    <h2 id="order-title">Оформление заказа</h2>
+    <form id="checkoutForm">
+      <label>Имя:<input type="text" name="name" required></label>
+      <label>Телефон:<input type="tel" name="phone" required></label>
+      <label>Адрес доставки:<textarea name="address" required></textarea></label>
+      <button type="submit">Подтвердить</button>
+    </form>
+  </aside>
+
+  <!-- Auth Modal -->
+  <aside id="auth-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="tabs">
+      <button data-tab="login" class="active">Вход</button>
+      <button data-tab="register">Регистрация</button>
+    </div>
+    <form id="loginForm" class="tab-content active">
+      <label>Email:<input type="email" name="email" required></label>
+      <label>Пароль:<input type="password" name="password" required></label>
+      <button type="submit">Войти</button>
+    </form>
+    <form id="registerForm" class="tab-content">
+      <label>Имя:<input type="text" name="name" required></label>
+      <label>Email:<input type="email" name="email" required></label>
+      <label>Пароль:<input type="password" name="password" required></label>
+      <label>Подтверждение пароля:<input type="password" name="confirmPassword" required></label>
+      <button type="submit">Регистрация</button>
+    </form>
+  </aside>
+
+  <!-- Info Blocks -->
+  <section id="about" class="info-block">
+    <h2>О магазине</h2>
+    <p>ITMO Shop – ваш надёжный партнёр в мире электроники. Мы предлагаем широкий ассортимент товаров с гарантией качества.</p>
+  </section>
+
+  <section id="advantages" class="info-block">
+    <h2>Преимущества</h2>
+    <ul>
+      <li><strong>Качество:</strong> Все товары проверены и сертифицированы.</li>
+      <li><strong>Гарантия:</strong> 24‑месячная гарантия на электронику.</li>
+      <li><strong>Скорость доставки:</strong> Доставляем в течение 48 часов.</li>
+    </ul>
+  </section>
+</main>
+
+<footer id="footer">
+  <p>&copy; 2026 ITMO Shop. Все права защищены.</p>
+</footer>
+</body>
+</html>
